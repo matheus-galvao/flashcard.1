@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Futebol - Edição Clubes e Regras</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a; /* Preto clássico */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #e50914; /* Vermelho vibrante */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 30px;
+            font-size: 15px;
+            color: #b3b3b3;
+        }
+
+        .grade-cartoes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1100px;
+        }
+
+        .card-container {
+            background-color: transparent;
+            width: 300px;
+            height: 180px;
+            perspective: 1000px;
+            margin: 15px;
+            cursor: pointer;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.virado {
+            transform: rotateY(180deg);
+        }
+
+        .frente, .verso {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+        }
+
+        .frente {
+            background-color: #262626;
+            color: #ffffff;
+            border-top: 6px solid #e50914;
+        }
+
+        .frente h2 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .verso {
+            background-color: #e50914; /* Vermelho clube */
+            color: #ffffff;
+            transform: rotateY(180deg);
+            border-top: 6px solid #ffffff;
+        }
+
+        .verso p {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .numero-camisa {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #737373;
+        }
+
+        .icone {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚽ Quiz Clubes & Regras</h1>
+    <p>Clique no cartão para virar e descobrir a resposta</p>
+
+    <div class="grade-cartoes">
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#01</span>
+                    <div class="icone">🏆</div>
+                    <h2>Qual é o clube europeu com o maior número de títulos da Champions League?</h2>
+                </div>
+                <div class="verso">
+                    <p>Real Madrid</p>
+                    <span style="font-size:12px; margin-top:5px;">(O gigante espanhol lidera absoluto com 15 conquistas!)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#02</span>
+                    <div class="icone">🌎</div>
+                    <h2>Qual clube argentino é o maior campeão da história da Taça Libertadores?</h2>
+                </div>
+                <div class="verso">
+                    <p>Independiente</p>
+                    <span style="font-size:12px; margin-top:5px;">(Conhecido como "Rey de Copas", tem 7 títulos)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#03</span>
+                    <div class="icone">🧤</div>
+                    <h2>Qual é o nome do prêmio entregue pela FIFA ao melhor goleiro do ano?</h2>
+                </div>
+                <div class="verso">
+                    <p>Troféu Yashin</p>
+                    <span style="font-size:12px; margin-top:5px;">(Homenagem ao lendário goleiro Lev Yashin)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#04</span>
+                    <div class="icone">📋</div>
+                    <h2>O que acontece se uma equipe tiver tantos jogadores expulsos que fiquem menos de 7 em campo?</h2>
+                </div>
+                <div class="verso">
+                    <p>A partida é encerrada</p>
+                    <span style="font-size:12px; margin-top:5px;">O time incompleto é declarado perdedor (W.O.)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#05</span>
+                    <div class="icone">🚀</div>
+                    <h2>Qual é o prêmio oficial concedido pela FIFA para o gol mais bonito do ano?</h2>
+                </div>
+                <div class="verso">
+                    <p>Prêmio Puskás</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#06</span>
+                    <div class="icone">🏟️</div>
+                    <h2>Qual é o maior estádio de clubes da Europa em capacidade de público?</h2>
+                </div>
+                <div class="verso">
+                    <p>Camp Nou</p>
+                    <span style="font-size:12px; margin-top:5px;">(Estádio do Barcelona, na Espanha)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#07</span>
+                    <div class="icone">⚡</div>
+                    <h2>Na regra atual, a "linha do impedimento" é traçada por qual parte do corpo do atacante?</h2>
+                </div>
+                <div class="verso">
+                    <p>Pela parte mais adiantada que possa fazer gol</p>
+                    <span style="font-size:12px; margin-top:5px;">(Mãos e braços não contam!)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#08</span>
+                    <div class="icone">🔄</div>
+                    <h2>O que acontece no futebol de campo se um jogador substituído tentar voltar ao jogo depois?</h2>
+                </div>
+                <div class="verso">
+                    <p>É totalmente proibido</p>
+                    <span style="font-size:12px; margin-top:5px;">(Uma vez substituído, o jogador não pode mais voltar)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#09</span>
+                    <div class="icone">👑</div>
+                    <h2>Quem é o maior artilheiro de toda a história da Champions League?</h2>
+                </div>
+                <div class="verso">
+                    <p>Cristiano Ronaldo</p>
+                    <span style="font-size:12px; margin-top:5px;">(O português marcou incríveis 140 gols na competição)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#10</span>
+                    <div class="icone">🛡️</div>
+                    <h2>O goleiro pode pegar a bola com as mãos quando ela é recuada com os pés por um companheiro?</h2>
+                </div>
+                <div class="verso">
+                    <p>Não!</p>
+                    <span style="font-size:12px; margin-top:5px;">Se pegar com as mãos, é marcada falta indireta dentro da área</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container" onclick="virarCartao(this)">
+            <div class="card">
+                <div class="frente">
+                    <span class="numero-camisa">#11</span>
+                    <div class="icone">⚽</div>
+                    <h2>Qual é o peso oficial de uma bola de futebol profissional de campo?</h2>
+                </div>
+                <div class="verso">
+                    <p>Entre 410g e 450g</p>
+                    <span style="font-size:12px; margin-top:5px;">(No início da partida, cheia corretamente)</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function virarCartao(elemento) {
+            const cartao = elemento.querySelector('.card');
+            cartao.classList.toggle('virado');
+        }
+    </script>
+
+</body>
+</html>
